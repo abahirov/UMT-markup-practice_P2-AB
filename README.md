@@ -4,28 +4,31 @@ Static HTML/CSS/JS site for a flower shop, with a small interactive layer:
 dynamic product catalogue (search + Load More pagination), bestsellers and
 testimonials loaded from an API, and an order modal with a custom checkbox.
 
-## Running the API locally
+## API setup (mockapi.io — primary)
 
-The site expects a REST API at the base URL configured in
-`js/apiClient.js` (`API_BASE_URL`). For local development, run the included
-`db.json` through [json-server](https://github.com/typicode/json-server):
+The site is wired to a hosted [mockapi.io](https://mockapi.io) project by
+default (see `js/apiClient.js`, `API_BASE_URL`). Steps to set one up:
+
+1. Create a free mockapi.io project.
+2. Add a `products` resource with fields: `title` (String), `price` (Number),
+   `image` (String), `description` (String), `featured` (Boolean).
+3. Add a `feedbacks` resource with fields: `text` (String), `author` (String).
+4. Seed both from `db.json` (see the project chat/README notes for a quick
+   console script that POSTs everything in one go).
+5. Copy the project's base URL into `API_BASE_URL` in `js/apiClient.js`.
+
+`catalogue.js` and `bestsellers.js` already send params in mockapi's format:
+`page` / `limit` for pagination, and plain `field=value` for filtering
+(e.g. `?title=rose`, `?featured=true`).
+
+## Running against json-server instead (local dev fallback)
 
 ```bash
 npx json-server db.json --port 3001
 ```
 
-This serves:
+This serves the same two collections, but with **different param names**
+(`_page`/`_limit` and a `q` full-text search instead of `title`). If you
+switch `API_BASE_URL` to `http://localhost:3001`, update the params in
+`catalogue.js` accordingly.
 
-- `GET /products` — bouquet catalogue (supports `_page`, `_limit`, and `q` search)
-- `GET /feedbacks` — testimonials
-
-With json-server running on port 3001, `js/apiClient.js` (which defaults to
-`http://localhost:3001`) will pick it up automatically — just open
-`index.html`.
-
-## Deploying without a local server
-
-For GitHub Pages (or any static host with no ability to run json-server),
-point `API_BASE_URL` in `js/apiClient.js` at a hosted mock API instead (for
-example a mockapi.io project seeded with the same `products` and `feedbacks`
-collections from `db.json`). That's the only line that needs to change.
