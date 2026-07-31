@@ -1,0 +1,32 @@
+{
+  "products": [
+    { "id": 1, "title": "Spring Elegance", "price": 35, "image": "top-bouquet-1", "description": "Peonies, tulips and roses, mixed to feel light rather than fussy.", "featured": true },
+    { "id": 2, "title": "Crimson Rose", "price": 55, "image": "top-bouquet-2", "description": "Deep red roses with greenery and a few berries thrown in for texture.", "featured": true },
+    { "id": 3, "title": "Sunny Bliss", "price": 40, "image": "top-bouquet-3", "description": "Lavender, lisianthus and roses in warmer tones, with a bit of scent to it.", "featured": true },
+    { "id": 4, "title": "Peach Meadow", "price": 55, "image": "bouquet-1", "description": "Peach and blush roses gathered into a soft, everyday-friendly bunch." },
+    { "id": 5, "title": "Blush Romance", "price": 34, "image": "bouquet-2", "description": "Pink and ivory roses with a classic, romantic feel." },
+    { "id": 6, "title": "Pastel Garden", "price": 40, "image": "bouquet-3", "description": "Spray roses in soft pastel shades, loose and garden-style." },
+    { "id": 7, "title": "Tulip Charm", "price": 61, "image": "bouquet-4", "description": "Bright tulips and roses for a cheerful, colour-forward gift." },
+    { "id": 8, "title": "Berry Bloom", "price": 32, "image": "bouquet-5", "description": "Pink, purple and cream blooms with a berry-toned palette." },
+    { "id": 9, "title": "Sweet Whisper", "price": 40, "image": "bouquet-6", "description": "Peonies, roses and lilac-toned accents, quiet and soft." },
+    { "id": 10, "title": "Field Joy", "price": 49, "image": "bouquet-7", "description": "Sunflowers, lisianthus and daisies for a wildflower-field feel." },
+    { "id": 11, "title": "Soft Bloom", "price": 37, "image": "bouquet-8", "description": "Pink carnations and roses wrapped simply, no fuss." },
+    { "id": 12, "title": "Morning Blush", "price": 42, "image": "bouquet-1", "description": "A brighter take on peach and blush tones, made for daytime gifting." },
+    { "id": 13, "title": "Velvet Rose", "price": 58, "image": "bouquet-2", "description": "Rich rose tones with a velvety, deeper colour story." },
+    { "id": 14, "title": "Garden Pastels", "price": 44, "image": "bouquet-3", "description": "A second pass on the pastel garden theme, slightly fuller." },
+    { "id": 15, "title": "Tulip Bright", "price": 63, "image": "bouquet-4", "description": "More tulips, more colour - the bold version of Tulip Charm." },
+    { "id": 16, "title": "Berry Mix", "price": 33, "image": "bouquet-5", "description": "The berry palette again, mixed slightly differently each time." },
+    { "id": 17, "title": "Whisper Light", "price": 41, "image": "bouquet-6", "description": "A lighter, airier version of Sweet Whisper." },
+    { "id": 18, "title": "Field Joy Large", "price": 54, "image": "bouquet-7", "description": "The wildflower-field look, sized up for bigger tables." },
+    { "id": 19, "title": "Soft Bloom Duo", "price": 40, "image": "bouquet-8", "description": "Soft Bloom's carnations and roses, paired for a fuller look." },
+    { "id": 20, "title": "Peach Sunset", "price": 46, "image": "bouquet-1", "description": "Peach Meadow's palette, warmed up with deeper sunset tones." }
+  ],
+  "feedbacks": [
+    { "id": 1, "text": "Flora made my anniversary unforgettable with their beautiful arrangement.", "author": "Emma T." },
+    { "id": 2, "text": "Absolutely stunning bouquet! It looked even better than the photo and arrived right on time.", "author": "Daniel R." },
+    { "id": 3, "text": "The service was exceptional, and the flowers were fresh!", "author": "Olivia M." },
+    { "id": 4, "text": "Ordered this for our anniversary and honestly it looked better in person than in the photos on the site.", "author": "Emma T." },
+    { "id": 5, "text": "Showed up right on time, flowers were fresh, nothing wilted by day two like some other places I've ordered from.", "author": "Daniel R." },
+    { "id": 6, "text": "Asked for a small change to the order last minute and they just handled it, no fuss.", "author": "Olivia M." }
+  ]
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Flora - handcrafted flower bouquets for every occasion."
+    />
+    <title>Flora - Beautiful Bouquets</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/2.0.0/modern-normalize.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="./index.html" class="logo-link" aria-label="Flora Home">
+          <svg width="84" height="36">
+            <use href="./images/icons.svg#Logo"></use>
+          </svg>
+        </a>
+
+        <nav class="navigation">
+          <ul class="navigation-list">
+            <li><a href="#about" class="nav-link">About Us</a></li>
+            <li><a href="#bestsellers" class="nav-link">Bestsellers</a></li>
+            <li><a href="#bouquets" class="nav-link">Bouquets</a></li>
+            <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            <li><a href="#contacts" class="nav-link">Contacts</a></li>
+          </ul>
+        </nav>
+
+        <a href="#bouquets" class="button button-primary header-cta"
+          >Explore Bouquets</a
+        >
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          data-menu-button
+          aria-label="Toggle mobile menu"
+        >
+          <svg class="menu-icon" width="24" height="24">
+            <use class="menu-icon-open" href="./images/icons.svg#menu"></use>
+            <use
+              class="menu-icon-close"
+              href="./images/icons.svg#close_x"
+            ></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content" data-aos="fade-right">
+            <h1 class="hero-title">
+              Brighten Your Day with Our Stunning Bouquets
+            </h1>
+            <p class="hero-text">
+              Flowers say things words can't. Whatever the occasion, our
+              arrangements are put together by hand with fresh stems picked the
+              same day, so what you get actually looks like the photo.
+            </p>
+            <a href="#bestsellers" class="button button-primary"
+              >Explore Our Bestsellers</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="container about-inner">
+          <div class="about-content" data-aos="fade-right">
+            <svg class="about-icon" width="96" height="85">
+              <use href="./images/icons.svg#flower"></use>
+            </svg>
+            <h2 class="section-title">Our Passion for Floral Artistry</h2>
+            <p class="section-text">
+              Every bouquet starts with someone standing at a table, deciding
+              which stems go where. We're picky about that part - fresh flowers,
+              no filler, and enough room to actually notice each piece instead
+              of just the overall shape.
+            </p>
+          </div>
+          <picture class="about-picture" data-aos="fade-left">
+            <source
+              media="(max-width: 767px)"
+              type="image/webp"
+              srcset="./images/about-mobile@x1.webp 1x, ./images/about-mobile@x2.webp 2x"
+            />
+            <source
+              media="(max-width: 767px)"
+              srcset="./images/about-mobile@x1.jpg 1x, ./images/about-mobile@x2.jpg 2x"
+            />
+            <source
+              type="image/webp"
+              srcset="./images/about@x1.webp 1x, ./images/about@x2.webp 2x"
+            />
+            <img
+              src="./images/about@x1.jpg"
+              srcset="./images/about@x2.jpg 2x"
+              alt="Florist arranging fresh flowers in the shop"
+              width="600"
+              height="428"
+              loading="lazy"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <section id="bestsellers" class="bestsellers">
+        <div class="container">
+          <h2 class="section-title">Top-Selling Bouquets</h2>
+
+          <div class="bestsellers-slider-wrapper">
+          <ul class="bouquet-list bestsellers-list" id="bestsellers-list"></ul>
+
+          <div class="bestsellers-pagination">
+            <ul class="pagination-dots"></ul>
+            <div class="pagination-buttons">
+              <button type="button" class="slider-btn prev-btn" aria-label="Previous">
+                <svg width="24" height="24">
+                  <use href="./images/icons.svg#left-arrow-alt"></use>
+                </svg>
+              </button>
+              <button type="button" class="slider-btn next-btn" aria-label="Next">
+                <svg width="24" height="24">
+                  <use href="./images/icons.svg#right-arrow-alt"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bouquets" class="bouquets">
+        <div class="container">
+          <h2 class="section-title">Bouquets</h2>
+          <p class="section-text">
+            The rest of the lineup - good for everyday, no special occasion
+            needed.
+          </p>
+
+          <form class="catalogue-search" id="catalogue-search-form" role="search">
+            <label for="catalogue-search-input" class="visually-hidden">Search bouquets</label>
+            <input
+              type="search"
+              id="catalogue-search-input"
+              name="q"
+              class="catalogue-search-input"
+              placeholder="Search bouquets by name..."
+            />
+          </form>
+
+          <p class="catalogue-status" id="catalogue-status" hidden></p>
+
+          <ul class="bouquet-list bouquet-list-grid" id="catalogue-list"></ul>
+
+          <button
+            type="button"
+            class="button button-primary show-more-button"
+            id="catalogue-load-more"
+            hidden
+          >
+            Show More
+          </button>
+        </div>
+      </section>
+
+      <section id="feedback" class="feedback">
+        <div class="container">
+          <h2 class="section-title">What our clients say</h2>
+
+          <div class="feedback-slider-wrapper">
+            <ul class="feedback-list" id="feedback-list"></ul>
+
+            <div class="feedback-pagination">
+              <div class="pagination-buttons">
+                <button type="button" class="slider-btn prev-btn" aria-label="Previous">
+                  <svg width="24" height="24">
+                    <use href="./images/icons.svg#left-arrow-alt"></use>
+                  </svg>
+                </button>
+                <button type="button" class="slider-btn next-btn" aria-label="Next">
+                  <svg width="24" height="24">
+                    <use href="./images/icons.svg#right-arrow-alt"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" class="contacts">
+        <div class="container contacts-inner">
+          <p class="contacts-eyebrow">Connect</p>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-text contacts-subtitle">
+            Got a question about an order, or just want to ask if we can do a
+            specific arrangement? Reach out below.
+          </p>
+
+          <ul class="contacts-list">
+              <li class="contacts-item">
+                <svg width="24" height="24">
+                  <use href="./images/icons.svg#phone"></use>
+                </svg>
+                <div>
+                  <p class="contacts-label">Phone</p>
+                  <a href="tel:+15551234567" class="contacts-link"
+                    >+1 (555) 123-4567</a
+                  >
+                </div>
+              </li>
+              <li class="contacts-item">
+                <svg width="24" height="24">
+                  <use href="./images/icons.svg#map"></use>
+                </svg>
+                <div>
+                  <p class="contacts-label">Store</p>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=456+Floral+Ave,+Sydney+NSW+2000+AU"
+                    class="contacts-link"
+                    >456 Floral Ave, Sydney NSW 2000 AU</a
+                  >
+                </div>
+              </li>
+            </ul>
+
+          <picture class="contacts-picture">
+            <source
+              media="(max-width: 767px)"
+              type="image/webp"
+              srcset="./images/contacts-mobile@x1.webp 1x, ./images/contacts-mobile@x2.webp 2x"
+            />
+            <source
+              media="(max-width: 767px)"
+              srcset="./images/contacts-mobile@x1.jpg 1x, ./images/contacts-mobile@x2.jpg 2x"
+            />
+            <source
+              type="image/webp"
+              srcset="./images/contacts@x1.webp 1x, ./images/contacts@x2.webp 2x"
+            />
+            <img
+              src="./images/contacts@x1.jpg"
+              srcset="./images/contacts@x2.jpg 2x"
+              alt="Florist holding beautiful flowers in flower shop"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </picture>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-content">
+          <a href="./index.html" class="logo-link footer-logo-link" aria-label="Flora Home">
+            <svg class="footer-logo" viewBox="0 0 84 36">
+              <use href="./images/icons.svg#Logo"></use>
+            </svg>
+          </a>
+
+          <ul class="navigation-list footer-navigation-list">
+            <li><a href="#about" class="nav-link">About Us</a></li>
+            <li><a href="#bestsellers" class="nav-link">Bestsellers</a></li>
+            <li><a href="#bouquets" class="nav-link">Bouquets</a></li>
+            <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            <li><a href="#contacts" class="nav-link">Contacts</a></li>
+          </ul>
+
+          <ul class="social-list">
+            <li>
+              <a href="#" aria-label="Facebook"
+                ><svg class="social-icon">
+                  <use href="./images/icons.svg#Facebook"></use></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="Instagram"
+                ><svg class="social-icon">
+                  <use href="./images/icons.svg#Instagram"></use></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="X"
+                ><svg class="social-icon">
+                  <use href="./images/icons.svg#X"></use></svg
+              ></a>
+            </li>
+          </ul>
+
+          <form class="footer-subscribe-form" id="footer-subscribe-form">
+            <label for="footer-subscribe-email" class="visually-hidden">Email address</label>
+            <input
+              type="email"
+              name="email"
+              id="footer-subscribe-email"
+              class="footer-subscribe-input"
+              placeholder="Your email"
+              required
+            />
+            <button type="submit" class="button button-primary footer-subscribe-button">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <div class="footer-credits">
+          <hr class="footer-divider" />
+          <p class="footer-copyright">© 2026 Flora. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-menu" id="mobile-menu" data-menu>
+      <div class="container">
+        <ul class="mobile-navigation-list">
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#bestsellers" class="nav-link">Bestsellers</a></li>
+          <li><a href="#bouquets" class="nav-link">Bouquets</a></li>
+          <li><a href="#feedback" class="nav-link">Feedback</a></li>
+          <li><a href="#contacts" class="nav-link">Contacts</a></li>
+        </ul>
+        <a href="#bestsellers" class="button button-primary"
+          >Explore Bouquets</a
+        >
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="order-modal">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+        <button type="button" class="modal-close-button" id="order-modal-close" aria-label="Close">
+          <svg width="20" height="20">
+            <use href="./images/icons.svg#close_x"></use>
+          </svg>
+        </button>
+
+        <h2 class="order-modal-title" id="order-modal-title">Place an Order</h2>
+        <p class="order-modal-subtitle" id="order-modal-product"></p>
+
+        <form class="order-modal-form" id="order-modal-form">
+          <div class="input-block">
+            <label for="order-name">Your name*</label>
+            <input type="text" name="name" id="order-name" placeholder="Jane Doe" required />
+          </div>
+          <div class="input-block">
+            <label for="order-phone">Phone*</label>
+            <input type="tel" name="phone" id="order-phone" placeholder="+1 (555) 123-4567" required />
+          </div>
+          <div class="input-block">
+            <label for="order-comment">Comment</label>
+            <textarea name="comment" id="order-comment" placeholder="Anything we should know?" rows="3"></textarea>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" name="agreement" id="order-agreement" class="checkbox-input" required />
+            <span class="checkbox-box" aria-hidden="true">
+              <svg class="checkbox-icon" width="14" height="14">
+                <use href="./images/icons.svg#checkmark"></use>
+              </svg>
+            </span>
+            <span class="checkbox-label">I agree to the license agreement*</span>
+          </label>
+
+          <button type="submit" class="button button-primary order-modal-submit">Submit Order</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./js/apiClient.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="./js/mobile-menu.js"></script>
+    <script src="./js/slider.js"></script>
+    <script src="./js/bestsellers.js"></script>
+    <script src="./js/feedback.js"></script>
+    <script src="./js/catalogue.js"></script>
+    <script src="./js/modal.js"></script>
+    <script>
+      AOS.init({
+        duration: 600,
+        once: true,
+      });
+    </script>
+  </body>
+</html>
