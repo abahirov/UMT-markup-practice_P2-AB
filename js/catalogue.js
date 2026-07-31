@@ -11,8 +11,6 @@
     return;
   }
 
-  // All app state (current page, active search query, seen ids) lives here,
-  // in one place, per the assignment's requirement.
   var state = {
     page: 0,
     query: "",
@@ -79,10 +77,6 @@
     }
 
     try {
-      // mockapi.io convention: `page`/`limit` for pagination, and a plain
-      // field=value query param for filtering (partial match on strings).
-      // (json-server instead uses `_page`/`_limit` and a `q` full-text param —
-      // if you switch back to json-server locally, change these two lines.)
       var params = { page: page, limit: itemsPerPage };
       if (state.query) {
         params.title = state.query;
@@ -91,12 +85,9 @@
       var response = await apiClient.get("/products", { params: params });
       var products = Array.isArray(response.data) ? response.data : [];
 
-      // mockapi.io doesn't send a total-count header the way json-server does,
-      // so the only reliable "no more pages" signal is a short/empty batch.
       var totalHeader = response.headers && response.headers["x-total-count"];
       var total = totalHeader ? Number(totalHeader) : null;
 
-      // Guard against duplicates even if a page is re-requested.
       var freshProducts = products.filter(function (product) {
         if (state.renderedIds.has(product.id)) {
           return false;
