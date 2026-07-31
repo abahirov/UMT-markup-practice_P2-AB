@@ -10,7 +10,7 @@
 // in mockapi's format: `page`/`limit` for pagination, plain `field=value`
 // for filtering. If you ever switch to a local json-server instead, those
 // two files need `page`->`_page`, `limit`->`_limit`, and `title`->`q`.
-const API_BASE_URL = "https://REPLACE-WITH-YOUR-MOCKAPI-PROJECT-URL";
+const API_BASE_URL = "https://6a6bf0bf9939b347ccce5945.mockapi.io";
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
