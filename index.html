@@ -351,6 +351,41 @@
       </div>
     </div>
 
+    <div class="modal-backdrop" id="detail-modal">
+      <div class="modal-container modal-container-wide" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <button type="button" class="modal-close-button" id="detail-modal-close" aria-label="Close">
+          <svg width="20" height="20">
+            <use href="./images/icons.svg#close_x"></use>
+          </svg>
+        </button>
+
+        <div class="detail-modal-content">
+          <img class="detail-modal-image" id="detail-modal-image" alt="" />
+
+          <div class="detail-modal-info">
+            <h2 class="detail-modal-title" id="detail-modal-title"></h2>
+
+            <div class="detail-modal-price-row">
+              <span class="detail-modal-price" id="detail-modal-price"></span>
+              <span class="detail-modal-divider" aria-hidden="true"></span>
+            </div>
+
+            <p class="detail-modal-description" id="detail-modal-description"></p>
+
+            <div class="detail-modal-form">
+              <button type="button" class="button button-primary detail-modal-cta" id="detail-modal-add-to-cart">
+                Add to Cart
+              </button>
+              <label class="detail-modal-quantity">
+                <span class="visually-hidden">Quantity</span>
+                <input type="number" name="quantity" id="detail-modal-quantity" value="1" min="1" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-backdrop" id="order-modal">
       <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
         <button type="button" class="modal-close-button" id="order-modal-close" aria-label="Close">
@@ -359,12 +394,11 @@
           </svg>
         </button>
 
-        <h2 class="order-modal-title" id="order-modal-title">Place an Order</h2>
-        <p class="order-modal-subtitle" id="order-modal-product"></p>
+        <h2 class="order-modal-title" id="order-modal-title">Place Your Order</h2>
 
         <form class="order-modal-form" id="order-modal-form">
           <div class="input-block">
-            <label for="order-name">Your name*</label>
+            <label for="order-name">Name*</label>
             <input type="text" name="name" id="order-name" placeholder="Jane Doe" required />
           </div>
           <div class="input-block">
@@ -372,8 +406,12 @@
             <input type="tel" name="phone" id="order-phone" placeholder="+1 (555) 123-4567" required />
           </div>
           <div class="input-block">
-            <label for="order-comment">Comment</label>
-            <textarea name="comment" id="order-comment" placeholder="Anything we should know?" rows="3"></textarea>
+            <label for="order-address">Address*</label>
+            <input type="text" name="address" id="order-address" placeholder="123 Main St, Springfield" required />
+          </div>
+          <div class="input-block">
+            <label for="order-message">Message</label>
+            <textarea name="message" id="order-message" placeholder="Type your message..." rows="5"></textarea>
           </div>
 
           <label class="checkbox-field">
@@ -386,7 +424,7 @@
             <span class="checkbox-label">I agree to the license agreement*</span>
           </label>
 
-          <button type="submit" class="button button-primary order-modal-submit">Submit Order</button>
+          <button type="submit" class="button button-primary order-modal-submit">Send</button>
         </form>
       </div>
     </div>

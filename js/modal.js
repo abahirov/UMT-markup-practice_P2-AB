@@ -1,59 +1,144 @@
 (function () {
-  var modal = document.getElementById("order-modal");
-  var closeButton = document.getElementById("order-modal-close");
-  var form = document.getElementById("order-modal-form");
-  var productLabel = document.getElementById("order-modal-product");
+  var detailModal = document.getElementById("detail-modal");
+  var detailClose = document.getElementById("detail-modal-close");
+  var detailImage = document.getElementById("detail-modal-image");
+  var detailTitle = document.getElementById("detail-modal-title");
+  var detailPrice = document.getElementById("detail-modal-price");
+  var detailDescription = document.getElementById("detail-modal-description");
+  var detailQuantity = document.getElementById("detail-modal-quantity");
+  var addToCartButton = document.getElementById("detail-modal-add-to-cart");
   var catalogueList = document.getElementById("catalogue-list");
 
-  if (!modal || !form) {
-    return;
+  var orderModal = document.getElementById("order-modal");
+  var orderClose = document.getElementById("order-modal-close");
+  var orderTitle = document.getElementById("order-modal-title");
+  var orderForm = document.getElementById("order-modal-form");
+
+  var currentOrderContext = null;
+
+  function anyModalOpen() {
+    return (
+      (detailModal && detailModal.classList.contains("is-open")) ||
+      (orderModal && orderModal.classList.contains("is-open"))
+    );
   }
 
-  function openModal(productTitle) {
-    if (productLabel) {
-      productLabel.textContent = productTitle ? "For: " + productTitle : "";
+  function syncBodyScrollLock() {
+    document.body.classList.toggle("modal-open", anyModalOpen());
+  }
+
+  function openDetailModal(product) {
+    if (!detailModal) {
+      return;
     }
-    modal.classList.add("is-open");
-    document.body.classList.add("modal-open");
+    var base = "./images/" + product.image;
+    detailImage.src = base + "@x1.jpg";
+    detailImage.setAttribute("srcset", base + "@x2.jpg 2x");
+    detailImage.alt = product.title + " bouquet";
+    detailTitle.textContent = product.title;
+    detailPrice.textContent = "$" + product.price;
+    detailDescription.textContent = product.description;
+    detailQuantity.value = 1;
+
+    currentOrderContext = product;
+
+    detailModal.classList.add("is-open");
+    syncBodyScrollLock();
   }
 
-  function closeModal() {
-    modal.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
-    form.reset();
+  function closeDetailModal() {
+    if (!detailModal) {
+      return;
+    }
+    detailModal.classList.remove("is-open");
+    syncBodyScrollLock();
+  }
+
+  function openOrderModal() {
+    if (!orderModal) {
+      return;
+    }
+    if (orderTitle) {
+      orderTitle.textContent = currentOrderContext
+        ? "Order: " + currentOrderContext.title
+        : "Place Your Order";
+    }
+    orderModal.classList.add("is-open");
+    syncBodyScrollLock();
+  }
+
+  function closeOrderModal() {
+    if (!orderModal) {
+      return;
+    }
+    orderModal.classList.remove("is-open");
+    syncBodyScrollLock();
+    orderForm.reset();
   }
 
   if (catalogueList) {
     catalogueList.addEventListener("click", function (event) {
-      var trigger = event.target.closest("[data-open-order-modal]");
+      var trigger = event.target.closest("[data-open-detail-modal]");
       if (!trigger) {
         return;
       }
-      openModal(trigger.getAttribute("data-product-title"));
+      var productId = trigger.getAttribute("data-product-id");
+      var product = window.floraProducts && window.floraProducts[productId];
+      if (product) {
+        openDetailModal(product);
+      }
     });
   }
 
-  closeButton.addEventListener("click", closeModal);
+  if (addToCartButton) {
+    addToCartButton.addEventListener("click", function () {
+      closeDetailModal();
+      openOrderModal();
+    });
+  }
 
-  modal.addEventListener("click", function (event) {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
+  if (detailClose) {
+    detailClose.addEventListener("click", closeDetailModal);
+  }
+  if (orderClose) {
+    orderClose.addEventListener("click", closeOrderModal);
+  }
+
+  if (detailModal) {
+    detailModal.addEventListener("click", function (event) {
+      if (event.target === detailModal) {
+        closeDetailModal();
+      }
+    });
+  }
+  if (orderModal) {
+    orderModal.addEventListener("click", function (event) {
+      if (event.target === orderModal) {
+        closeOrderModal();
+      }
+    });
+  }
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && modal.classList.contains("is-open")) {
-      closeModal();
+    if (event.key !== "Escape") {
+      return;
+    }
+    if (orderModal && orderModal.classList.contains("is-open")) {
+      closeOrderModal();
+    } else if (detailModal && detailModal.classList.contains("is-open")) {
+      closeDetailModal();
     }
   });
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var formData = new FormData(form);
-    var name = formData.get("name");
-    showSuccessNotification("Thanks, " + name + "! We'll call you to confirm your order.");
-    closeModal();
-  });
+  if (orderForm) {
+    orderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var formData = new FormData(orderForm);
+      var name = formData.get("name");
+      showSuccessNotification("Thanks, " + name + "! We'll call you to confirm your order.");
+      closeOrderModal();
+    });
+  }
 
   var subscribeForm = document.getElementById("footer-subscribe-form");
   if (subscribeForm) {

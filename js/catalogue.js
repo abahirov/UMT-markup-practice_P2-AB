@@ -19,13 +19,15 @@
     renderedIds: new Set(),
   };
 
+  window.floraProducts = window.floraProducts || {};
+
   function buildCardMarkup() {
     return (
       '<li class="bouquet-card">' +
       '<img class="bouquet-card-image" loading="lazy" width="280" height="280" alt="" />' +
       '<h3 class="bouquet-title"></h3>' +
       '<p class="bouquet-price"></p>' +
-      '<button type="button" class="button button-primary bouquet-order-button" data-open-order-modal>Order</button>' +
+      '<button type="button" class="button button-primary bouquet-order-button" data-open-detail-modal></button>' +
       "</li>"
     );
   }
@@ -38,7 +40,11 @@
     img.alt = product.title + " bouquet";
     item.querySelector(".bouquet-title").textContent = product.title;
     item.querySelector(".bouquet-price").textContent = "$" + product.price;
-    item.querySelector(".bouquet-order-button").setAttribute("data-product-title", product.title);
+
+    window.floraProducts[product.id] = product;
+    var trigger = item.querySelector(".bouquet-order-button");
+    trigger.textContent = "View Details";
+    trigger.setAttribute("data-product-id", product.id);
   }
 
   function setStatus(message) {
